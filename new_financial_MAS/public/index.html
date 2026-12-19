@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Financial MAS – Live Multi-Agent Equity Research</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand">📈 Financial MAS <small>Live multi-agent equity research</small></div>
+  <button id="newChat" class="primary">+ New analysis</button>
+  <input id="convSearch" placeholder="Search analyses…">
+  <div class="label">Past analyses</div>
+  <ul id="convList"></ul>
+  <div class="side-bottom">
+    <button id="openSettings">⚙️ Settings &amp; API key</button>
+  </div>
+</aside>
+
+<main>
+  <div id="keyBar" hidden>Add your OpenAI API key in <a href="#" id="keyBarLink">Settings</a> to run an analysis.</div>
+  <header>
+    <span id="convTitle">New analysis</span>
+    <span class="hdr-right"><button id="exportChat" title="Export as Markdown">⤓ Export</button><span id="modelBadge" class="badge"></span></span>
+  </header>
+  <section id="messages"></section>
+  <div id="empty">
+    <h1>Live equity research, by a team of agents</h1>
+    <p>Ask about any listed stock in any market. A planner picks the specialists, they search the live web in parallel,<br>
+    a verifier cross-checks the numbers, and the writer gives a sourced BUY / HOLD / SELL brief.</p>
+    <div id="starter" class="chips"></div>
+    <p class="disclaimer">For education only. Not investment advice.</p>
+  </div>
+  <div id="composer">
+    <div class="inputwrap">
+      <textarea id="input" rows="1" maxlength="400" placeholder="e.g. Is NVIDIA a buy for a 3-year horizon?"></textarea>
+      <button id="send" class="primary">Analyze</button>
+    </div>
+  </div>
+</main>
+
+<aside id="panel" hidden>
+  <div class="panel-head"><b id="panelTitle">Sources</b><button id="closePanel">✕</button></div>
+  <div id="panelBody"></div>
+</aside>
+
+<dialog id="settings">
+  <h2>Settings</h2>
+  <label>OpenAI API key<input id="apiKey" type="password" placeholder="sk-…" autocomplete="off"></label>
+  <label>Model
+    <select id="model">
+      <option value="gpt-5-mini">gpt-5-mini (fast, cheap)</option>
+      <option value="gpt-5">gpt-5 (best quality)</option>
+      <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+      <option value="gpt-4.1">gpt-4.1</option>
+    </select>
+  </label>
+  <label>Web search depth
+    <select id="depth"><option value="low">Low (cheapest)</option><option value="medium">Medium</option><option value="high">High (most thorough)</option></select>
+  </label>
+  <p class="hint">Your key is saved only in this browser (localStorage) and sent over HTTPS with each request to the app's serverless function, which passes it to OpenAI. The server never stores or logs it.</p>
+  <div class="row"><button id="clearKey">Clear key</button><button id="saveSettings" class="primary">Save</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

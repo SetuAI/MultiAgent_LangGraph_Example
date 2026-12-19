@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.vercel/
+.DS_Store
+.pytest_cache/
