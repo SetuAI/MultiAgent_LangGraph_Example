@@ -1,0 +1,4 @@
+fastapi==0.141.1
+langgraph==1.1.10
+openai==2.54.0
+pydantic==2.14.4
